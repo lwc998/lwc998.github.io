@@ -2,7 +2,7 @@
  "v": 1,
  "kdf": "PBKDF2-SHA256",
  "iterations": 600000,
- "salt": "lFN5N3ALD3MPSSS51XR1XQ==",
+ "salt": "kxHbcQSNWuq7kJ92Pu2zBw==",
  "notes": [
   {
    "id": "n_7f85749f53",
