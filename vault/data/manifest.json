@@ -1,0 +1,12 @@
+{
+ "v": 1,
+ "kdf": "PBKDF2-SHA256",
+ "iterations": 600000,
+ "salt": "JN8rjlMXjCJvA4wZ42hhqw==",
+ "notes": [
+  {
+   "id": "n_7f85749f53",
+   "file": "n_7f85749f53.json"
+  }
+ ]
+}
