@@ -1,0 +1,590 @@
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --text: #1f2430;
+  --muted: #6b7280;
+  --border: rgba(31, 36, 48, 0.1);
+  --accent: #5566e8;
+  --accent-hover: #4a5bd6;
+  --accent-soft: rgba(85, 102, 232, 0.1);
+  --danger: #d64545;
+  --code-bg: #1e2233;
+  --code-text: #e6e9f5;
+  --inline-code-bg: rgba(85, 102, 232, 0.09);
+  --shadow: 0 12px 32px rgba(31, 36, 48, 0.08);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono",
+    monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12141c;
+    --card: #1a1d29;
+    --text: #e6e8f0;
+    --muted: #9aa1b5;
+    --border: rgba(255, 255, 255, 0.1);
+    --accent: #8b95ff;
+    --accent-hover: #a0a9ff;
+    --accent-soft: rgba(139, 149, 255, 0.14);
+    --danger: #ff7b7b;
+    --code-bg: #0f1119;
+    --code-text: #e6e9f5;
+    --inline-code-bg: rgba(139, 149, 255, 0.14);
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 密码门 ---------- */
+.gate {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(circle at 20% 0%, var(--accent-soft), transparent 45%),
+    var(--bg);
+}
+
+.gate-card {
+  width: min(420px, 100%);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 34px 30px 26px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.lock-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 14px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gate-card h1 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.gate-desc {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#gate-form {
+  display: flex;
+  gap: 10px;
+}
+
+#password {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+#password:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+#unlock-btn {
+  height: 42px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s, opacity 0.15s;
+  white-space: nowrap;
+}
+
+#unlock-btn:hover {
+  background: var(--accent-hover);
+}
+
+#unlock-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.error {
+  margin: 12px 0 0;
+  color: var(--danger);
+  font-size: 13.5px;
+}
+
+.gate-tip {
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ---------- 已解锁布局 ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.brand {
+  color: var(--text);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+}
+
+.brand:hover {
+  color: var(--accent);
+}
+
+.lock-btn {
+  height: 32px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+.lock-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.view {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 8px 20px 72px;
+}
+
+/* ---------- 目录 ---------- */
+.list-title {
+  margin: 14px 0 4px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.list-sub {
+  margin: 0 0 20px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.note-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.note-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.note-list a:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.note-list .item-title {
+  font-size: 15.5px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.note-list .item-meta {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.empty {
+  padding: 40px 20px;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 14px;
+}
+
+/* ---------- 正文 ---------- */
+.back-link {
+  display: inline-block;
+  margin: 8px 0 16px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+.note {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 30px 34px 38px;
+  box-shadow: var(--shadow);
+}
+
+.note-title {
+  margin: 0 0 8px;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+
+.note-meta {
+  margin: 0 0 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.note-body {
+  font-size: 15.5px;
+  line-height: 1.8;
+  overflow-wrap: break-word;
+}
+
+.note-body > *:first-child {
+  margin-top: 0;
+}
+
+.note-body h1,
+.note-body h2,
+.note-body h3,
+.note-body h4 {
+  margin: 1.7em 0 0.65em;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.note-body h1 {
+  font-size: 23px;
+}
+
+.note-body h2 {
+  font-size: 20px;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+}
+
+.note-body h3 {
+  font-size: 17px;
+}
+
+.note-body h4 {
+  font-size: 15.5px;
+}
+
+.note-body p {
+  margin: 0.85em 0;
+}
+
+.note-body ul,
+.note-body ol {
+  padding-left: 1.45em;
+  margin: 0.75em 0;
+}
+
+.note-body li + li {
+  margin-top: 0.3em;
+}
+
+.note-body blockquote {
+  margin: 1em 0;
+  padding: 2px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 8px 8px 0;
+  color: var(--muted);
+}
+
+.note-body blockquote p {
+  margin: 0.5em 0;
+}
+
+.note-body code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--inline-code-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 5px;
+}
+
+.note-body pre {
+  margin: 1.1em 0;
+  padding: 16px 18px;
+  background: var(--code-bg);
+  color: var(--code-text);
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.6;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.note-body pre code {
+  display: block;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  white-space: pre;
+}
+
+.note-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin: 0.6em 0;
+  vertical-align: middle;
+}
+
+.note-body table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.1em 0;
+  font-size: 14px;
+}
+
+.note-body th,
+.note-body td {
+  border: 1px solid var(--border);
+  padding: 8px 13px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.note-body th {
+  background: var(--accent-soft);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.note-body hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2em 0;
+}
+
+.note-body a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* highlight.js 语法配色（深色代码底） */
+.hljs-comment,
+.hljs-quote {
+  color: #7b84a0;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-doctag,
+.hljs-meta .hljs-keyword {
+  color: #c792ea;
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition,
+.hljs-attribute,
+.hljs-meta .hljs-string {
+  color: #c3e88d;
+}
+
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-link {
+  color: #f78c6c;
+}
+
+.hljs-title,
+.hljs-title.function_,
+.hljs-section,
+.hljs-selector-id {
+  color: #82aaff;
+}
+
+.hljs-built_in,
+.hljs-type,
+.hljs-class .hljs-title,
+.hljs-title.class_,
+.hljs-attr,
+.hljs-property {
+  color: #ffcb6b;
+}
+
+.hljs-tag,
+.hljs-name,
+.hljs-selector-class,
+.hljs-deletion {
+  color: #f07178;
+}
+
+.hljs-params,
+.hljs-punctuation {
+  color: #d6dbeb;
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: 600;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 600px) {
+  .gate-card {
+    padding: 28px 20px 22px;
+  }
+
+  #gate-form {
+    flex-direction: column;
+  }
+
+  #unlock-btn {
+    width: 100%;
+  }
+
+  .topbar {
+    padding: 12px 16px;
+  }
+
+  .view {
+    padding: 4px 14px 56px;
+  }
+
+  .note {
+    padding: 22px 18px 28px;
+    border-radius: 14px;
+  }
+
+  .note-title {
+    font-size: 23px;
+  }
+
+  .note-body {
+    font-size: 15px;
+  }
+
+  .note-body pre {
+    padding: 13px 14px;
+    border-radius: 8px;
+  }
+
+  .note-list a {
+    padding: 13px 14px;
+  }
+}
